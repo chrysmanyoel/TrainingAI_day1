@@ -1,0 +1,36 @@
+analyzing_task:
+  description: >
+    Analyze the hardware issue for {hardware_type} with the following reported problem: {issue_description}.
+    - Identify the root cause of the hardware issue.
+    - Document symptoms and failure patterns.
+    - Assess the severity and impact of the issue.
+    - Identify affected components and subsystems.
+    - Provide a clear diagnostic summary.
+  expected_output: >
+    A structured diagnostic report containing:
+    - Root cause analysis
+    - Symptom documentation
+    - Severity assessment
+    - Affected components list
+    - Diagnostic summary for the {hardware_type} issue
+    Formatted as markdown without '```'
+  agent: problem_analyzer
+
+requirement_task:
+  description: >
+    Based on the diagnostic findings for the {hardware_type} issue ({issue_description}),
+    generate structured technical requirements:
+    - Define functional requirements for the maintenance solution.
+    - Define non-functional requirements (performance, reliability, safety).
+    - Identify required tools, parts, and resources.
+    - Specify acceptance criteria for the fix.
+    - Summarize findings for the Solution Architect and Developer.
+  expected_output: >
+    A complete technical requirements document including:
+    - Functional requirements list
+    - Non-functional requirements list
+    - Required resources (tools, parts, personnel)
+    - Acceptance criteria
+    - Summary for downstream teams (architect and developer)
+    Formatted as markdown without '```'
+  agent: requirement_generator

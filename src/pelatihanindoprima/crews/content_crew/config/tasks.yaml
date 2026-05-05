@@ -1,0 +1,52 @@
+requirements_task:
+  description: >
+    Analyze the hardware maintenance scenario for {hardware_type} with the following issue: {issue_description}.
+
+    Generate a structured functional requirement list that covers:
+    - Maintenance logging requirements (what data must be captured per maintenance event)
+    - Status tracking requirements (what statuses are needed and how transitions work)
+    - Technician assignment requirements (how technicians are assigned and notified)
+    - History tracking requirements (what historical data must be retained and retrievable)
+
+    Each requirement must be clearly stated as a bullet point.
+    Group requirements under the four categories above.
+    Be specific and actionable — each bullet should describe a distinct system behavior.
+  expected_output: >
+    A structured bullet-point list of functional requirements grouped under four sections:
+    1. Maintenance Logging
+    2. Status Tracking
+    3. Technician Assignment
+    4. History Tracking
+    Each section must contain at least 3 specific, actionable requirements.
+  agent: system_analyst
+
+database_design_task:
+  description: >
+    Based on the requirements for the {hardware_type} maintenance system with issue: {issue_description},
+    design the database structure and CRUD logic.
+
+    Task 1 — Table Definitions (text only, no diagrams):
+    Define the following three tables with all columns, data types, and constraints:
+    - hardware (id, hardware_type, brand, model, serial_number, location, status, created_at, updated_at)
+    - maintenance_records (id, hardware_id, issue_description, status, reported_at, resolved_at, technician_id, notes, created_at, updated_at)
+    - technicians (id, name, email, phone, specialization, is_available, created_at, updated_at)
+
+    Task 2 — CRUD Functions:
+    For each table, define the following functions in text/pseudo-code format:
+    - create_<table>: input parameters, logic
+    - get_<table>_by_id: input parameters, logic
+    - get_all_<table>: input parameters (with filters), logic
+    - update_<table>: input parameters, logic
+    - delete_<table>: input parameters, logic
+
+    Constraints:
+    - Output table structures as plain text only
+    - No ERD images, no actual SQL execution, no migrations
+    - CRUD functions should be written as clear pseudo-code or simple Python-style functions
+  expected_output: >
+    A complete text-based database design document containing:
+    1. Three table definitions (hardware, maintenance_records, technicians) with columns and types
+    2. CRUD function definitions for all three tables (5 functions × 3 tables = 15 functions)
+    Each function must show: function name, input parameters, and step-by-step logic.
+  agent: database_programmer
+  output_file: output/maintenance_design.md

@@ -1,0 +1,6 @@
+task_file_analyzer:
+  description: >
+    Conduct a thorough rextract of an existing {file}, and make sure you identify every part from the report, particulalry related to sales figures.
+  expected_output: >
+    5 insightful about sales report analyzed document
+  agent: task_file_analyzer

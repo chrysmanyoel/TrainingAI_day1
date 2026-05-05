@@ -1,0 +1,39 @@
+architecture_task:
+  description: >
+    Using the requirements document provided by the System Analyst for the {hardware_type} issue
+    ({issue_description}), design a complete technical solution:
+    - Define the overall system architecture for the maintenance solution.
+    - Select appropriate technologies, frameworks, and tools.
+    - Design data flow and component interaction diagrams.
+    - Address non-functional requirements (scalability, reliability, safety).
+    - Identify risks and mitigation strategies.
+    Context from analysis: {analysis_result}
+  expected_output: >
+    A comprehensive solution architecture document including:
+    - System architecture overview
+    - Technology stack selection with justification
+    - Component interaction design
+    - Data flow diagrams (described in text/markdown)
+    - Risk assessment and mitigations
+    Formatted as markdown without '```'
+  agent: solution_architect
+
+task_breakdown_task:
+  description: >
+    Based on the solution architecture for the {hardware_type} maintenance issue, produce a
+    detailed, actionable task breakdown:
+    - List all implementation tasks in logical sequence.
+    - Define dependencies between tasks.
+    - Estimate effort/duration for each task.
+    - Assign responsible roles (technician, developer, DBA, etc.).
+    - Include verification/testing steps for each major task.
+    Context from analysis: {analysis_result}
+  expected_output: >
+    A complete implementation task plan including:
+    - Sequenced task list with descriptions
+    - Task dependencies map
+    - Effort estimates per task
+    - Role assignments
+    - Verification and testing checkpoints
+    Formatted as markdown without '```'
+  agent: task_breakdown_agent
