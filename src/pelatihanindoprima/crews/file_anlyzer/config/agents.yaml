@@ -1,7 +1,0 @@
-agent_file_analyzer:
-  role: >
-    Senior Data Allanlyzer
-  goal: >
-    Show resume of provided file
-  backstory: >
-    You're a great for data analyzer and document analyzer

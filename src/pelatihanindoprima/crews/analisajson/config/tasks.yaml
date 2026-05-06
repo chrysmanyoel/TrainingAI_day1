@@ -1,0 +1,13 @@
+json_analyzer_task:
+  description: >
+    Conduct a thorough analysis of the JSON file located at '{file}'.
+    Read the file contents carefully, understand the data structure, identify all keys and values,
+    detect patterns or anomalies, and extract at least 5 meaningful business insights or indicators.
+    Pay close attention to numerical values, nested structures, arrays, and any fields that suggest
+    metrics, statuses, or trends.
+  expected_output: >
+    A JSON array of at least 5 objects, each containing:
+    - "insight": a clear description of what was found
+    - "indicator": the specific JSON key or field this insight is based on
+    - "value": the actual value or summary of values from the data
+  agent: json_analyzer

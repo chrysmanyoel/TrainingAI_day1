@@ -1,0 +1,8 @@
+anomaly_detection_task:
+  description: >
+    You are responsible for analyzing the result of 'Tool deteksi anomali' using {file}, 
+    if 'anomali' is greater than 'total data' / 2. 
+    Show reminder that there is a proble with te data. Otherwise, show just information.
+  expected_output: >
+    Remider based on custom tool 'Tool untuk deteksi anomali' analyze result.
+  agent: anomaly_detection
